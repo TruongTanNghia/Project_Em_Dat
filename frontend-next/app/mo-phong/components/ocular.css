@@ -1,0 +1,79 @@
+/* Thị kính tròn chiếu đoạn quay NeuroSim. Dùng chung cho /mo-phong và
+   dải giới thiệu ở trang chính, nên chỉ dựa vào các token --canvas*. */
+
+.ocular {
+  position: relative;
+  margin: 0;
+}
+
+.ocular-lens {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: oklch(0.08 0.005 25);
+  /* vành kim loại của thị kính: viền sáng mảnh, thân tối, viền ngoài */
+  box-shadow:
+    0 0 0 1px oklch(0.42 0.012 30),
+    0 0 0 clamp(8px, 1vw, 14px) oklch(0.10 0.006 30),
+    0 0 0 calc(clamp(8px, 1vw, 14px) + 1px) oklch(0.28 0.012 30),
+    0 48px 90px -36px oklch(0.04 0.005 30 / 0.9);
+}
+
+.ocular-lens video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+  animation: ocular-focus 1.8s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+.ocular.is-right .ocular-lens video { animation-delay: 0.16s; }
+
+/* tối dần về mép, như trường nhìn thật của kính */
+.ocular-lens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    oklch(0.06 0.005 30 / 0) 54%,
+    oklch(0.06 0.005 30 / 0.5) 80%,
+    oklch(0.05 0.005 30 / 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+.ocular-reticle {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: oklch(0.96 0.008 70 / 0.6);
+  stroke-width: 0.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.ocular-label {
+  margin-top: clamp(18px, 2vw, 28px);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--t-mono-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: oklch(0.60 0.005 25);
+}
+
+/* lấy nét: mờ và hơi to, rồi rõ dần */
+@keyframes ocular-focus {
+  from { filter: blur(16px) saturate(0.5); transform: scale(1.14); }
+  to   { filter: blur(0) saturate(1);      transform: scale(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocular-lens video { animation: none; }
+}

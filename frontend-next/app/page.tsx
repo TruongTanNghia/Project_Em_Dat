@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ThemeToggle } from './ThemeToggle';
 import { ScrollFX } from './ScrollFX';
+import { SimLabTeaser } from './SimLabTeaser';
 import { SpineViewer } from './SpineViewer';
 
 /* ─── BraTS lesion overlay: irregular organic mass shapes, not
@@ -1226,6 +1227,19 @@ export default function Home() {
               </svg>
             </Link>
 
+            <Link
+              href="/mo-phong"
+              className="hero-sim reveal"
+              style={{ ['--delay' as string]: '0.3s' }}
+            >
+              <span className="hero-sim-dot" aria-hidden="true" />
+              Mô phỏng giải phẫu
+              <span className="hero-sim-note">mổ thử từng bước, có kính VR</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
+
             <dl className="hero-spec reveal" style={{ ['--delay' as string]: '0.35s' }}>
               <dt>Stack</dt>
               <dd>Next.js · PyTorch · TF · Three.js</dd>
@@ -1405,6 +1419,8 @@ export default function Home() {
           </article>
         </section>
 
+        <SimLabTeaser />
+
         <ArchitectureFlow />
 
         <DatasetsCredits />
@@ -1441,6 +1457,7 @@ export default function Home() {
               <li><Link href="/legacy.html#blood">Case 04 — Blood</Link></li>
               <li><Link href="/legacy.html#spine">Case 05 — Spine CT</Link></li>
               <li><Link href="/legacy.html#breast">Case 06 — Breast US</Link></li>
+              <li><Link href="/mo-phong">Mô phỏng giải phẫu</Link></li>
             </ul>
           </nav>
 

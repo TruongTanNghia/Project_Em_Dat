@@ -1,0 +1,160 @@
+/* Dải giới thiệu Phòng mô phỏng trên trang chính. Luôn tối ở cả hai
+   theme: dùng token --canvas (màn hình trong phòng đọc) chứ không dùng
+   --surface (giấy). Thị kính lớn tràn ra mép trái. */
+
+.sim-teaser {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 112px);
+  margin-top: clamp(48px, 7vw, 112px);
+  padding: clamp(64px, 9vw, 144px) var(--pad-right) clamp(64px, 9vw, 144px) 0;
+  background: var(--canvas);
+  color: var(--canvas-ink);
+  overflow: hidden;
+}
+
+/* thị kính to hơn cột của nó, lấn ra ngoài mép trái của trang */
+.sim-teaser-lens {
+  width: min(118%, 640px);
+  margin-left: clamp(-140px, -9vw, -40px);
+  justify-self: end;
+}
+
+.sim-teaser-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(18px, 2vw, 28px);
+  font-family: var(--font-mono);
+  font-size: var(--t-mono-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--canvas-ink-dim);
+}
+.sim-teaser-kicker::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--marker);
+  box-shadow: 0 0 8px var(--marker-glow);
+}
+
+.sim-teaser h2 {
+  max-width: 13ch;
+  font-size: clamp(34px, 4.6vw, 72px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.sim-teaser h2 em { font-style: normal; color: var(--marker); }
+
+.sim-teaser-lede {
+  max-width: 46ch;
+  margin-block: clamp(18px, 2.2vw, 30px) clamp(26px, 3vw, 42px);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.55;
+  color: oklch(0.80 0.008 25);
+}
+
+.sim-teaser-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 32px);
+}
+.sim-teaser-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 22px 15px 26px;
+  background: var(--marker);
+  color: oklch(0.12 0.012 30);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: gap 0.4s var(--ease-out-quart), background-color 0.4s var(--ease-out-quart);
+}
+.sim-teaser-cta:hover { gap: 22px; background: var(--canvas-ink); }
+.sim-teaser-cta svg { width: 16px; height: 16px; }
+
+.sim-teaser-link {
+  padding-bottom: 4px;
+  border-bottom: 1px solid oklch(0.40 0.012 30);
+  font-family: var(--font-mono);
+  font-size: var(--t-mono-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color 0.3s var(--ease-out-quart);
+}
+.sim-teaser-link:hover { border-color: var(--marker); }
+
+.sim-teaser :focus-visible {
+  outline: 2px solid var(--marker);
+  outline-offset: 4px;
+}
+
+.sim-teaser-spec {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 8px clamp(22px, 3vw, 48px);
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: clamp(18px, 2vw, 26px);
+  border-top: 1px solid oklch(0.28 0.012 30);
+}
+.sim-teaser-spec dt {
+  font-family: var(--font-mono);
+  font-size: var(--t-mono-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--canvas-ink-dim);
+}
+.sim-teaser-spec dd { margin-top: 4px; font-weight: 600; font-size: 14px; }
+
+@media (max-width: 900px) {
+  .sim-teaser {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--pad-left) var(--pad-right);
+  }
+  .sim-teaser-lens {
+    width: min(78%, 360px);
+    margin-left: 0;
+    justify-self: start;
+  }
+  .sim-teaser-spec { grid-template-columns: 1fr 1fr; }
+}
+
+/* ─── Dòng "Mô phỏng giải phẫu" ở đầu trang chính ───────────
+   Nằm ngay dưới nút "Mở phòng đọc demo": lối vào thứ hai, nhẹ hơn nút
+   chính. Dùng token của trang chính nên đổi theo cả hai theme. */
+.hero-sim {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--hairline-2);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-95);
+  transition: border-color 0.3s var(--ease-out-quart), gap 0.3s var(--ease-out-quart);
+}
+.hero-sim:hover { border-color: var(--marker); gap: 14px; }
+.hero-sim-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--marker);
+  box-shadow: 0 0 8px var(--marker-glow);
+}
+.hero-sim-note { font-weight: 400; color: var(--ink-60); }
+.hero-sim svg { width: 15px; height: 15px; color: var(--marker); }
+
+@media (max-width: 560px) {
+  .hero-sim { flex-wrap: wrap; row-gap: 2px; }
+  .hero-sim-note { flex-basis: 100%; order: 3; padding-left: 17px; font-size: 13px; }
+}

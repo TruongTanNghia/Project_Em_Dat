@@ -31,6 +31,10 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: '/api/:path*', destination: `${BACKEND_URL}/api/:path*` },
+      // NeuroSim là bản dựng tĩnh (Vite, base /neurosim/) nằm trong
+      // public/neurosim. Next không tự trả index.html cho thư mục,
+      // nên /neurosim phải trỏ thẳng vào file.
+      { source: '/neurosim', destination: '/neurosim/index.html' },
     ];
   },
 };
